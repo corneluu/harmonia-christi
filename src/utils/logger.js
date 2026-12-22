@@ -1,15 +1,7 @@
-
-// This is where you will paste your Discord Webhook URL.
-// SECURITY WARNING: This URL is visible to anyone who knows how to inspect the website code.
-// For a low-stakes choir website, this is usually acceptable, but do not use for sensitive data.
-const WEBHOOK_URL = "https://discord.com/api/webhooks/1466219853990985893/Fku8E-ru_3r1EpCry7hGiR1PUzbJnpvg0tVgMn26pOS2QGzJJqx2aruN16l3t0qDVmu5";
+// The laptop receives the log and posts it to Discord. No webhook in this repo: everything here is public.
+const LOG_URL = "https://cornel.goat-tench.ts.net/log/harmonia-christi/";
 
 export const logAccess = async (code, name = "Unknown") => {
-    if (!WEBHOOK_URL) {
-        console.warn("Discord Webhook URL not set. Logging disabled.");
-        return;
-    }
-
     const timestamp = new Date().toLocaleString('ro-RO');
 
     const message = {
@@ -44,7 +36,7 @@ export const logAccess = async (code, name = "Unknown") => {
     };
 
     try {
-        await fetch(WEBHOOK_URL, {
+        await fetch(LOG_URL + "autentificari", {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -57,8 +49,6 @@ export const logAccess = async (code, name = "Unknown") => {
 };
 
 export const logFileOpen = async (songTitle, fileType) => {
-    if (!WEBHOOK_URL) return;
-
     const timestamp = new Date().toLocaleString('ro-RO');
 
     const message = {
@@ -93,7 +83,7 @@ export const logFileOpen = async (songTitle, fileType) => {
     };
 
     try {
-        await fetch(WEBHOOK_URL, {
+        await fetch(LOG_URL + "fisiere", {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(message),
